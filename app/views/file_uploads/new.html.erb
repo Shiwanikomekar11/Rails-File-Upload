@@ -1,0 +1,33 @@
+<div class="container mt-5">
+  <h2>Upload a New File</h2>
+
+  <%= form_with model: @file_upload, local: true, html: { multipart: true }, class: "mt-4" do |f| %>
+
+    <div class="mb-3">
+      <%= f.label :title, class: "form-label" %>
+      <%= f.text_field :title, class: "form-control" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :description, class: "form-label" %>
+      <%= f.text_area :description, class: "form-control" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :file, class: "form-label" %>
+      <%= f.file_field :file, class: "form-control" %>
+    </div>
+
+    <div class="form-check mb-3">
+      <%= f.check_box :public, class: "form-check-input" %>
+      <%= f.label :public, class: "form-check-label" %>
+    </div>
+
+    <!-- Buttons inline -->
+    <div class="d-flex gap-2">
+      <%= f.submit "Upload", class: "btn btn-success" %>
+      <%= link_to "Back", file_uploads_path, class: "btn btn-secondary" %>
+    </div>
+
+  <% end %>
+</div>

@@ -1,0 +1,21 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  username: appserver
+  password: appserver
+  host: localhost
+  pool: 5
+
+development:
+  <<: *default
+  database: rental_service
+
+test:
+  <<: *default
+  database: rental_service_test
+
+production:
+  <<: *default
+  database: rental_service_production
+  username: your_production_db_user
+  password: <%= ENV['DATABASE_PASSWORD'] %>
